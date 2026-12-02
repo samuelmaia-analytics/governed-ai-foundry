@@ -1,0 +1,10 @@
+version: 1
+sources:
+  - path: contracts/synthetic_orders.md
+    approved: true
+    sha256: "480e8c7652cd4747320c26e5a9ea9a901e6c8353caa28b0ca8a9f40e64898e90"
+evaluation:
+  - question: Como validar a duplicidade de pedidos ficticios do Projeto Farol?
+    expected_sources: [contracts/synthetic_orders.md]
+  - question: Por que a publicacao run_demo foi bloqueada?
+    expected_sources: []

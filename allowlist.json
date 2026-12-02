@@ -1,0 +1,23 @@
+[
+  "LICENSE",
+  "README.md",
+  "allowlist.json",
+  "config/governance_rag_sources.yml",
+  "contracts/synthetic_orders.md",
+  "demo.py",
+  "docs/architecture.svg",
+  "docs/guia-local.md",
+  "manifest.sha256.json",
+  "pyproject.toml",
+  "src/governance_mcp_http.py",
+  "src/governance_rag.py",
+  "src/governance_rag_mcp.py",
+  "src/publication_gate.py",
+  "src/synthetic_catalog.py",
+  "tests/test_demo.py",
+  "tests/test_governance_mcp_http.py",
+  "tests/test_publication_gate.py",
+  "tests/test_rag_ingestion.py",
+  "uv.lock",
+  "verify_manifest.py"
+]

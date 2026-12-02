@@ -1,0 +1,106 @@
+{
+  "algorithm": "SHA-256",
+  "authorization": "pending_human_review",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1647,
+      "sha256": "eaf032fff21d3ada2004f6ef291f1f7fef81e879a0dd0f33e463487f0e2bf2e4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2204,
+      "sha256": "94d2c728b3ca6ed5dfe76b9d352cb90bfd4a7bae30bb212395a48c9ded840399"
+    },
+    {
+      "path": "allowlist.json",
+      "bytes": 553,
+      "sha256": "1e7f9c30b45d503082e03fe62bfbffba0fb37305ea296386f9e8c6fff3bfe886"
+    },
+    {
+      "path": "config/governance_rag_sources.yml",
+      "bytes": 389,
+      "sha256": "d8a8c7b2d1ceb88900bb4d2dee94731e3f9fb277a05f7a14c0f9a1c6d884124c"
+    },
+    {
+      "path": "contracts/synthetic_orders.md",
+      "bytes": 307,
+      "sha256": "480e8c7652cd4747320c26e5a9ea9a901e6c8353caa28b0ca8a9f40e64898e90"
+    },
+    {
+      "path": "demo.py",
+      "bytes": 1393,
+      "sha256": "40f0dab1245a9962f76d0bc4f744749990eee127e4f8bde400100b4e0d4f00b2"
+    },
+    {
+      "path": "docs/architecture.svg",
+      "bytes": 1860,
+      "sha256": "3a823d8ced4e817692fbc50a9ab959d3e2776276d4848beb1f9f15e4345abed7"
+    },
+    {
+      "path": "docs/guia-local.md",
+      "bytes": 1824,
+      "sha256": "33ef38fb3601a94f06bd136e414cc0ae741f435ba716e7a2ab9e03fa15d36739"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 464,
+      "sha256": "fcf54984ffbfe9e96d42eb240fb21c9459b364d7f36df5cd30e67c76d6de69a3"
+    },
+    {
+      "path": "src/governance_mcp_http.py",
+      "bytes": 4592,
+      "sha256": "8ec23385a78fbc42285397faf785af55313b82e6510b079417dc8b6603995579"
+    },
+    {
+      "path": "src/governance_rag.py",
+      "bytes": 15009,
+      "sha256": "57d69b1802b456193f181f5c0cf76d9a9e8c1281f81a048a5210d616b334c688"
+    },
+    {
+      "path": "src/governance_rag_mcp.py",
+      "bytes": 2053,
+      "sha256": "20597628cca02f788b9a4625289b2e9a044bd679e0684fcdecc340349989fc2f"
+    },
+    {
+      "path": "src/publication_gate.py",
+      "bytes": 9082,
+      "sha256": "9d22487af5c7f0fc00ba9b386f6ba3ac5c2149d61e866b61edad272f7755d944"
+    },
+    {
+      "path": "src/synthetic_catalog.py",
+      "bytes": 479,
+      "sha256": "34d96f24b2a4d1991e3f5ab04515e56d3add6a236249b3118fa2c2881b55e0d5"
+    },
+    {
+      "path": "tests/test_demo.py",
+      "bytes": 1303,
+      "sha256": "64afe9ebca7263ae30396673c3b0aa857d08fb5817de65e1d21eab8e7df38b62"
+    },
+    {
+      "path": "tests/test_governance_mcp_http.py",
+      "bytes": 3103,
+      "sha256": "61cdbd8fdb8679d99fec4c494da9e6bbca36b0116584aed1e2da248575ee05fd"
+    },
+    {
+      "path": "tests/test_publication_gate.py",
+      "bytes": 4692,
+      "sha256": "16b86b29686ae6b0fa5c3dd70cf33c3d4fb519bce9211f9e77a03703866866cd"
+    },
+    {
+      "path": "tests/test_rag_ingestion.py",
+      "bytes": 4149,
+      "sha256": "cbebeabb329a4d6c04ed9051fe1ce3f499cb75a2d81fec59aac2b97d850e200e"
+    },
+    {
+      "path": "uv.lock",
+      "bytes": 55626,
+      "sha256": "5bd1d996295b143f05de3118975aebc4d26534db051cb1baa0b67b1f1182556d"
+    },
+    {
+      "path": "verify_manifest.py",
+      "bytes": 2263,
+      "sha256": "b1d5a5339839e501f4c1ddebd9f5034e7e91cf47aa0b9a3b9c31bed3668e9289"
+    }
+  ]
+}
