@@ -8,14 +8,19 @@
       "sha256": "eaf032fff21d3ada2004f6ef291f1f7fef81e879a0dd0f33e463487f0e2bf2e4"
     },
     {
+      "path": "README.en.md",
+      "bytes": 3220,
+      "sha256": "c42deaa813144fab406bea9937c4515ce360bd90c13c75de7b933efa5f32e475"
+    },
+    {
       "path": "README.md",
-      "bytes": 2204,
-      "sha256": "94d2c728b3ca6ed5dfe76b9d352cb90bfd4a7bae30bb212395a48c9ded840399"
+      "bytes": 3179,
+      "sha256": "5c0d95f51585eaed8277b966ccc68c544bb81ff3b25c7d6d7a5f32653811114e"
     },
     {
       "path": "allowlist.json",
-      "bytes": 553,
-      "sha256": "1e7f9c30b45d503082e03fe62bfbffba0fb37305ea296386f9e8c6fff3bfe886"
+      "bytes": 571,
+      "sha256": "f06deddbfaff67d263305cdc4152d513ff208d92c9b632ccfb7cfa700218270b"
     },
     {
       "path": "config/governance_rag_sources.yml",
