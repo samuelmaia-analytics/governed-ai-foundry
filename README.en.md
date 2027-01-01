@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.md">Português</a> · <strong>English</strong> · <a href="https://www.samuelmaia-analytics.com.br/en.html">Portfolio</a></p>
 
+[![CI](https://github.com/samuelmaia-analytics/governed-ai-foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samuelmaia-analytics/governed-ai-foundry/actions/workflows/ci.yml)
+
 An AI answer without a source does not help someone who has to justify a data rule. I built this demo for governance teams: it replies with the original passage, shows where it came from and declines to answer when it does not find enough shared terms in the approved corpus.
 
 This edition uses no language model. Search is done with TF-IDF, and the answer is the literal text of the source, with no rewriting. The demo questions, its output and the linked documents are in Portuguese.

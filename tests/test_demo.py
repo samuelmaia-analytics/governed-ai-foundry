@@ -3,7 +3,13 @@ from unittest.mock import Mock
 import pytest
 
 from demo import synthetic_gate_status
-from src.governance_rag import LocalIndex, RagError, answer_question, load_corpus, render_evidence
+from src.governance_rag import (
+    LocalIndex,
+    RagError,
+    answer_question,
+    load_corpus,
+    render_evidence,
+)
 from src.publication_gate import evaluate_operational_publication_gate
 from src.synthetic_catalog import PILOT_QUESTIONS
 
