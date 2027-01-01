@@ -1,5 +1,6 @@
 [
   "LICENSE",
+  "README.en.md",
   "README.md",
   "allowlist.json",
   "config/governance_rag_sources.yml",
