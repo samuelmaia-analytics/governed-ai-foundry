@@ -3,24 +3,29 @@
   "authorization": "pending_human_review",
   "files": [
     {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1703,
+      "sha256": "735298b4d68b86d47b8ec5266c470d3089f738766ecd6069a46e2c88b3ede344"
+    },
+    {
       "path": "LICENSE",
       "bytes": 1647,
       "sha256": "eaf032fff21d3ada2004f6ef291f1f7fef81e879a0dd0f33e463487f0e2bf2e4"
     },
     {
       "path": "README.en.md",
-      "bytes": 4970,
-      "sha256": "68c830c7b5f2e3a3f7e8548d4ae0cf4cce9f049aa0a8af65f994342a1aa575d2"
+      "bytes": 5173,
+      "sha256": "0b2377d8ba6c83030565542a74c4451e8e66c551fc2a7e9a640aca29f06c903c"
     },
     {
       "path": "README.md",
-      "bytes": 4842,
-      "sha256": "93bb64e569b95eec472d542fd884d95a74fa260306cbf16071bd43d03e3151f2"
+      "bytes": 5045,
+      "sha256": "f023bb7a9e8b340386b6a2715d7ccdd526bda0aa9f341a68af6a3085361f1efd"
     },
     {
       "path": "allowlist.json",
-      "bytes": 734,
-      "sha256": "1e218ec43b58318dd5c77624a50ac2fd9d0ec5841c818ed704b996faba7594b8"
+      "bytes": 764,
+      "sha256": "61cffa7056ac74a80bfe8e11e3a4442f9c02cb6d74cd6e44f53f915fe084b914"
     },
     {
       "path": "config/governance_rag_sources.yml",
@@ -104,8 +109,8 @@
     },
     {
       "path": "tests/test_demo.py",
-      "bytes": 2097,
-      "sha256": "2f1a6680fd75d7266ca7380393039e246d318fc74e40e46e2151318b7659ba78"
+      "bytes": 2122,
+      "sha256": "a35c40219095012cae33d09f6b27b9383ccf5252cdd58399997c2fd66966ca89"
     },
     {
       "path": "tests/test_governance_mcp_http.py",

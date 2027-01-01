@@ -4,6 +4,8 @@
 
 <p align="center"><strong>Português</strong> · <a href="README.en.md">English</a> · <a href="https://www.samuelmaia-analytics.com.br/">Portfólio</a></p>
 
+[![CI](https://github.com/samuelmaia-analytics/governed-ai-foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samuelmaia-analytics/governed-ai-foundry/actions/workflows/ci.yml)
+
 Uma resposta de IA sem fonte não ajuda quem precisa justificar uma regra de dados. Construí esta demonstração para equipes de governança: ela responde com o trecho original, mostra de onde ele veio e se abstém quando não encontra termos suficientes na base aprovada.
 
 Esta edição não usa modelo de linguagem. A busca é por TF-IDF, e a resposta é o texto literal da fonte, sem reescrita.
