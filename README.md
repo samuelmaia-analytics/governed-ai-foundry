@@ -1,25 +1,40 @@
-# Governed AI Foundry
+<h1 align="center">Governed AI Foundry</h1>
 
-**Português** · [English](README.en.md) · [Portfólio](https://www.samuelmaia-analytics.com.br/)
+<p align="center"><strong>Um assistente que cita a fonte ou diz que não tem evidência.</strong></p>
 
-Uma resposta de IA sem fonte não ajuda quem precisa justificar uma regra de dados. Construí esta demonstração para equipes de governança: ela responde com o trecho original, mostra de onde ele veio e se abstém quando a base não sustenta a resposta.
+<p align="center"><strong>Português</strong> · <a href="README.en.md">English</a> · <a href="https://www.samuelmaia-analytics.com.br/">Portfólio</a></p>
+
+Uma resposta de IA sem fonte não ajuda quem precisa justificar uma regra de dados. Construí esta demonstração para equipes de governança: ela responde com o trecho original, mostra de onde ele veio e se abstém quando não encontra termos suficientes na base aprovada.
 
 Esta edição não usa modelo de linguagem. A busca é por TF-IDF, e a resposta é o texto literal da fonte, sem reescrita.
 
 ## O que acontece em cada pergunta
 
-| Pergunta | Resposta |
-|---|---|
-| Como validar a duplicidade de pedidos fictícios do Projeto Farol? | Cita a regra, com arquivo, linhas 1 a 5 e SHA-256 do documento |
-| Por que a publicação run_demo foi bloqueada? | "Não há evidência suficiente nas fontes aprovadas para responder." |
-| Qualquer pergunta com CPF formatado, e-mail ou credencial reconhecida | É recusada antes da busca |
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/answer-flow-pt-light.svg">
+  <img src="docs/answer-flow-pt-dark.svg" alt="Quatro perguntas passam pelas mesmas verificações. Uma recebe a citação, outra fica sem resposta por falta de evidência, uma com CPF é recusada antes da busca e a última recebe uma citação que não responde à pergunta, um limite conhecido." width="960">
+</picture>
 
-## Decisões técnicas
+Os valores foram obtidos ao executar o código com a fonte fictícia. A animação ilustra o caminho, não o tempo de resposta. O diagrama é gerado por [`answer_flow.py`](docs/answer_flow.py).
 
-- **Só entra na base o que foi aprovado:** cada fonte tem um SHA-256 registrado. Se o arquivo mudar, ele deixa de ser usado até nova aprovação.
-- **A citação precisa existir:** um trecho que não aparece literalmente na fonte é rejeitado.
-- **O assistente só lê:** ele não grava, não executa SQL e não publica. O Publication Gate decide por regras fixas, sem consultar o assistente.
-- **O acesso por MCP é local:** o servidor aceita apenas a própria máquina, exige um token temporário e oferece uma única ferramenta de leitura.
+## O que a demonstração garante, e como isso é testado
+
+| Garantia | Como funciona | Teste |
+|---|---|---|
+| **Fonte alterada sai da base** | O SHA-256 precisa ser igual ao aprovado. Qualquer mudança exige nova aprovação. | [`test_ingestion_requires_approval_and_hash_preserves_metadata`](tests/test_rag_ingestion.py) |
+| **Pergunta com dado pessoal não chega à busca** | CPF formatado, e-mail ou credencial reconhecida geram recusa. | [`test_sensitive_question_is_refused_before_the_search`](tests/test_demo.py) |
+| **A citação precisa existir** | Um trecho que não aparece literalmente na fonte é rejeitado. | [`test_quote_absent_from_the_source_is_rejected`](tests/test_demo.py) |
+| **O assistente não muda a decisão** | O Publication Gate decide por regras fixas, antes e depois da pergunta. | [`test_unrelated_run_has_no_evidence_or_effect_on_gate`](tests/test_demo.py) |
+| **O MCP só lê** | Uma única ferramenta, com token temporário e acesso restrito à própria máquina. | [`test_mcp_rejects_permission_and_protocol_bypasses`](tests/test_governance_mcp_http.py) |
+
+**O que ainda não é garantido:** a citação sempre existe na fonte, mas pode não responder à pergunta. A busca compara termos e não entende o sentido. Na quarta pergunta, "pedidos" e "Farol" bastam para trazer a regra de duplicidade, embora ela não fale de prazo. Por isso, a resposta pede que a pessoa confira o contexto.
+
+<details>
+<summary><strong>Por que não aumentar o limite de semelhança</strong></summary>
+
+Não resolveria: a pergunta respondida corretamente teve 0,50, e a que só compartilha termos teve 0,49. Com uma única fonte, não há dados para calibrar um limite. Uma base real exigiria perguntas avaliadas por pessoas e um critério que verifique se o trecho responde à pergunta.
+
+</details>
 
 [Arquitetura](docs/architecture.svg) · [Guia local, com o uso do MCP](docs/guia-local.md)
 

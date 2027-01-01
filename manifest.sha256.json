@@ -9,18 +9,18 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 3220,
-      "sha256": "c42deaa813144fab406bea9937c4515ce360bd90c13c75de7b933efa5f32e475"
+      "bytes": 4970,
+      "sha256": "68c830c7b5f2e3a3f7e8548d4ae0cf4cce9f049aa0a8af65f994342a1aa575d2"
     },
     {
       "path": "README.md",
-      "bytes": 3179,
-      "sha256": "5c0d95f51585eaed8277b966ccc68c544bb81ff3b25c7d6d7a5f32653811114e"
+      "bytes": 4842,
+      "sha256": "93bb64e569b95eec472d542fd884d95a74fa260306cbf16071bd43d03e3151f2"
     },
     {
       "path": "allowlist.json",
-      "bytes": 571,
-      "sha256": "f06deddbfaff67d263305cdc4152d513ff208d92c9b632ccfb7cfa700218270b"
+      "bytes": 734,
+      "sha256": "1e218ec43b58318dd5c77624a50ac2fd9d0ec5841c818ed704b996faba7594b8"
     },
     {
       "path": "config/governance_rag_sources.yml",
@@ -36,6 +36,31 @@
       "path": "demo.py",
       "bytes": 1393,
       "sha256": "40f0dab1245a9962f76d0bc4f744749990eee127e4f8bde400100b4e0d4f00b2"
+    },
+    {
+      "path": "docs/answer-flow-en-dark.svg",
+      "bytes": 24621,
+      "sha256": "f9cd27089dd1aa0423390cfd8e00caea3e7bded87d4ada44b8d8a602aed14121"
+    },
+    {
+      "path": "docs/answer-flow-en-light.svg",
+      "bytes": 24621,
+      "sha256": "52fc67927f32c92b241c1ef4bd034a213500838f9b8f94a21ab04be6b80a6d0f"
+    },
+    {
+      "path": "docs/answer-flow-pt-dark.svg",
+      "bytes": 24599,
+      "sha256": "98b89f9603b02eb1e4706fdb065c6398ccb7f6c4ad9b09b7fd39c76e4b57e5ef"
+    },
+    {
+      "path": "docs/answer-flow-pt-light.svg",
+      "bytes": 24599,
+      "sha256": "aec31134abf2b2408d0f24994babff7b6e17dc9aac38f7e7b976dfd033cca542"
+    },
+    {
+      "path": "docs/answer_flow.py",
+      "bytes": 15607,
+      "sha256": "ea13b7d3adf5fa9f7e6e39d21b382da6f2428401fdc700c20299068451baaecb"
     },
     {
       "path": "docs/architecture.svg",
@@ -79,8 +104,8 @@
     },
     {
       "path": "tests/test_demo.py",
-      "bytes": 1303,
-      "sha256": "64afe9ebca7263ae30396673c3b0aa857d08fb5817de65e1d21eab8e7df38b62"
+      "bytes": 2097,
+      "sha256": "2f1a6680fd75d7266ca7380393039e246d318fc74e40e46e2151318b7659ba78"
     },
     {
       "path": "tests/test_governance_mcp_http.py",
