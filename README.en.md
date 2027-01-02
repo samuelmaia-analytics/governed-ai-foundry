@@ -13,6 +13,8 @@ This edition uses no language model. Search is done with TF-IDF, and the answer 
 ## What happens with each question
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="docs/answer-flow-en-light-mobile.svg">
+  <source media="(max-width: 640px)" srcset="docs/answer-flow-en-dark-mobile.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/answer-flow-en-light.svg">
   <img src="docs/answer-flow-en-dark.svg" alt="Four questions go through the same checks. One gets the citation, one is left unanswered for lack of evidence, one with a CPF is refused before the search, and the last gets a citation that does not answer it. Across 30 assessed questions, 16 of the 20 with an answer found the right document, and 6 of the 10 without one got no citation." width="960">
 </picture>

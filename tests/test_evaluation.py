@@ -69,7 +69,8 @@ def test_demo_prints_the_evaluation_with_its_errors(monkeypatch, capsys):
 def test_published_numbers_match_the_measurement():
     report = run()
     for language, readme, word in (("pt", "README.md", "de"), ("en", "README.en.md", "of")):
-        pages = [readme, *(f"docs/answer-flow-{language}-{theme}.svg" for theme in ("dark", "light"))]
+        names = ("dark", "light", "dark-mobile", "light-mobile")
+        pages = [readme, *(f"docs/answer-flow-{language}-{name}.svg" for name in names)]
         for page in pages:
             text = (PROJECT_ROOT / page).read_text(encoding="utf-8")
             for group in (report["answerable"], report["unanswerable"]):
