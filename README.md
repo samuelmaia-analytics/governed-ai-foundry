@@ -48,6 +48,15 @@ Os documentos e as perguntas foram escritos juntos, para esta demonstração, e 
 **O que ainda não é garantido:** a citação sempre existe na fonte, mas pode não responder à pergunta. A busca compara termos e não entende o sentido. Por isso, a resposta pede que a pessoa confira o contexto.
 
 <details>
+<summary><strong>Por que busca por termos, e não por significado</strong></summary>
+
+A busca por termos roda offline, sem chave nem custo por pergunta, e permite refazer a conta de cada resultado. O custo aparece na medição: as quatro perguntas perdidas usam palavras diferentes das do documento.
+
+Em uma base real, eu compararia as duas buscas com perguntas escritas por outras pessoas. Trocaria se a busca por significado encontrasse mais documentos certos sem aumentar as citações que não respondem.
+
+</details>
+
+<details>
 <summary><strong>Por que não aumentar o limite de semelhança</strong></summary>
 
 Nestas perguntas, subir o limite de 0,08 para 0,30 tiraria três das quatro citações indevidas e perderia uma das 16 corretas. Mas o valor seria escolhido com as mesmas perguntas usadas para medir, e isso não prova que ele funcione em outras. A quarta citação indevida teve 0,54, mais que a maioria das corretas. Uma base real exigiria um segundo conjunto de perguntas e um critério que verifique se o trecho responde.

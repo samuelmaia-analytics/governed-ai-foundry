@@ -48,6 +48,15 @@ The documents and questions were written together for this demo, and the search 
 **What is not guaranteed yet:** the citation always exists in the source, but it may not answer the question. The search compares terms and does not understand meaning. That is why the answer asks the person to check the context.
 
 <details>
+<summary><strong>Why search by terms instead of by meaning</strong></summary>
+
+Term search runs offline, with no key and no cost per question, and the score of each result can be recalculated. The cost shows in the measurement: the four missed questions use different words from the document.
+
+With a real corpus, I would compare both searches using questions written by other people. I would switch if search by meaning found more of the right documents without adding citations that do not answer.
+
+</details>
+
+<details>
 <summary><strong>Why not raise the similarity threshold</strong></summary>
 
 With these questions, raising the threshold from 0.08 to 0.30 would remove three of the four wrong citations and lose one of the 16 correct ones. But the value would be chosen with the same questions used to measure it, which does not prove that it works on others. The fourth wrong citation scored 0.54, higher than most of the correct ones. A real corpus would need a second set of questions and a criterion that checks whether the passage answers.
