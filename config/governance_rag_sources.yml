@@ -1,10 +1,88 @@
 version: 1
 sources:
+  - path: contracts/acesso.md
+    approved: true
+    sha256: "32c7b6859378ddd94f0e3ed672c422bc00e3cfa55855f64e4f2bf9b4511e808d"
+  - path: contracts/dados_pessoais.md
+    approved: true
+    sha256: "0bff0b6a9cf959bbcb6adebb477b64651be21f5ab4c63e9dd54d38d13092aa7f"
+  - path: contracts/incidente.md
+    approved: true
+    sha256: "cb05b424619e3f2be8a461bf5fd53cd9c3c08f0d1c88897ba372cc4becc11746"
+  - path: contracts/prazo_atualizacao.md
+    approved: true
+    sha256: "710890db31b10374b4a42e01476a30330a5dafe888e59890e65e6fea29f8e96c"
+  - path: contracts/publicacao.md
+    approved: true
+    sha256: "ffff59bfea833ad1e51238149b424691c80c6333de95ec47fc820d05e7b011bd"
+  - path: contracts/receita.md
+    approved: true
+    sha256: "7df56f7db4c0b26fc4c4c4e72f29f094e518c3fec6f2dcd2ab67515cc31af6d6"
+  - path: contracts/retencao.md
+    approved: true
+    sha256: "282b5917d1a517ed57d33a57e5b4c509f0f1702e4df3a91661120f3b8b5202ec"
   - path: contracts/synthetic_orders.md
     approved: true
     sha256: "480e8c7652cd4747320c26e5a9ea9a901e6c8353caa28b0ca8a9f40e64898e90"
+# Perguntas avaliadas. Lista vazia: nenhum documento responde, e o esperado é a abstenção.
 evaluation:
-  - question: Como validar a duplicidade de pedidos ficticios do Projeto Farol?
+  - question: Como validar a duplicidade de pedidos fictícios?
     expected_sources: [contracts/synthetic_orders.md]
+  - question: Um código de pedido pode se repetir?
+    expected_sources: [contracts/synthetic_orders.md]
+  - question: Até que horas a tabela de pedidos é atualizada?
+    expected_sources: [contracts/prazo_atualizacao.md]
+  - question: O que acontece com atraso acima de 24 horas?
+    expected_sources: [contracts/prazo_atualizacao.md]
+  - question: Com que frequência os dados chegam?
+    expected_sources: [contracts/prazo_atualizacao.md]
+  - question: O e-mail do cliente é mascarado?
+    expected_sources: [contracts/dados_pessoais.md]
+  - question: Como proteger os dados pessoais do cliente?
+    expected_sources: [contracts/dados_pessoais.md]
+  - question: Consigo ver o nome de quem comprou?
+    expected_sources: [contracts/dados_pessoais.md]
+  - question: Por quantos dias vale o acesso de leitura?
+    expected_sources: [contracts/acesso.md]
+  - question: Quem tem permissão de escrita?
+    expected_sources: [contracts/acesso.md]
+  - question: Como consigo entrar nas tabelas?
+    expected_sources: [contracts/acesso.md]
+  - question: Por quanto tempo os arquivos de entrada são guardados?
+    expected_sources: [contracts/retencao.md]
+  - question: Quando o histórico das decisões é apagado?
+    expected_sources: [contracts/retencao.md]
+  - question: A receita inclui frete?
+    expected_sources: [contracts/receita.md]
+  - question: Pedidos cancelados entram na receita?
+    expected_sources: [contracts/receita.md]
+  - question: Como o faturamento é calculado?
+    expected_sources: [contracts/receita.md]
+  - question: O que fazer em uma falha crítica?
+    expected_sources: [contracts/incidente.md]
+  - question: A causa e a correção são registradas?
+    expected_sources: [contracts/incidente.md]
+  - question: Qual nota de qualidade é exigida para a publicação?
+    expected_sources: [contracts/publicacao.md]
+  - question: Sem autorização a publicação fica bloqueada?
+    expected_sources: [contracts/publicacao.md]
   - question: Por que a publicacao run_demo foi bloqueada?
+    expected_sources: []
+  - question: Qual é o prazo de entrega dos pedidos do Projeto Farol?
+    expected_sources: []
+  - question: Qual é o custo mensal do Projeto Farol?
+    expected_sources: []
+  - question: Quem é o diretor da equipe de governança?
+    expected_sources: []
+  - question: Qual banco de dados guarda os arquivos?
+    expected_sources: []
+  - question: Qual é a receita prevista para o próximo ano?
+    expected_sources: []
+  - question: O cliente pode cancelar o pedido pelo site?
+    expected_sources: []
+  - question: Qual é a previsão do tempo para amanhã?
+    expected_sources: []
+  - question: A equipe responsável trabalha no fim de semana?
+    expected_sources: []
+  - question: Quantos pedidos foram entregues ontem?
     expected_sources: []

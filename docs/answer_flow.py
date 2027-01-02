@@ -5,14 +5,15 @@ Na raiz do repositório:
     python docs/answer_flow.py
 
 As verificações e os limites vêm de src/governance_rag.py. Os valores de cada pergunta foram
-obtidos ao executar answer_question com a fonte fictícia de contracts/. Usa só a biblioteca
-padrão, e o SVG não tem scripts nem recursos externos.
+obtidos ao executar answer_question com os documentos fictícios de contracts/, e os da medição,
+com "python -m demo --evaluate". Usa só a biblioteca padrão, e o SVG não tem scripts nem
+recursos externos.
 """
 
 from html import escape
 from pathlib import Path
 
-WIDTH, HEIGHT = 960, 734
+WIDTH, HEIGHT = 960, 842
 SANS = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,Consolas,Menlo,monospace"
 
@@ -35,6 +36,10 @@ QUESTION_X, QUESTION_W = 28, 258
 CHECK_X, CHECK_W = [298, 412, 526, 640], 104
 RESULT_X, RESULT_W = 758, 174
 ROW_Y, ROW_STEP, ROW_H = 262, 84, 62
+MEASURE_Y, GATE_Y, LEGEND_Y = 612, 720, 814
+
+# Acertos, total e cor dos erros em cada grupo de perguntas avaliadas.
+MEASURES = [(28, 16, 20, "bad"), (562, 6, 10, "warn")]
 
 # Cor de cada verificação por pergunta; None indica que ela não chegou a ser feita.
 OUTCOMES = [
@@ -50,18 +55,19 @@ TEXTS = {
         "description": (
             "Uma fonte só entra na base se estiver aprovada, em pasta permitida, sem alteração e "
             "sem dado pessoal. Quatro perguntas passam pelas mesmas verificações. A primeira "
-            "recebe a citação. A segunda não tem termos em comum com a fonte, e o assistente se "
-            "abstém. A terceira traz um CPF e é recusada antes da busca. A quarta recebe uma "
-            "citação que não responde à pergunta, um limite conhecido. O Publication Gate decide "
-            "sem consultar o assistente."
+            "recebe a citação. A segunda cita uma execução que nenhum documento menciona, e o assistente "
+            "se abstém. A terceira traz um CPF e é recusada antes da busca. A quarta recebe uma "
+            "citação que não responde à pergunta, um limite conhecido. Em 30 perguntas avaliadas, o "
+            "documento certo veio primeiro em 16 das 20 com resposta, e o assistente se absteve em "
+            "6 das 10 sem resposta. O Publication Gate decide sem consultar o assistente."
         ),
-        "sources_title": "1  Só a fonte aprovada entra na base",
+        "sources_title": "1  Só documento aprovado entra na base",
         "sources": [
-            ("approved", "Aprovada?", "Marcada no manifesto"),
+            ("approved", "Aprovado?", "Marcado no manifesto"),
             ("path", "Pasta permitida?", "Só contracts/"),
             ("sha256", "Não mudou?", "Hash igual ao aprovado"),
             ("sensitive", "Sem dado pessoal?", "Nem credencial"),
-            ("base", "1 trecho", "Linhas 1 a 5"),
+            ("base", "8 trechos", "Um por documento"),
         ],
         "questions_title": "2  Cada pergunta passa pelas mesmas verificações",
         "checks": [
@@ -72,28 +78,34 @@ TEXTS = {
         ],
         "rows": [
             (("Como validar a duplicidade de", "pedidos fictícios do Projeto Farol?"),
-             ["nenhum", "4 de 5", "0,50", "literal"], ("Responde", "Arquivo, linhas e hash")),
+             ["nenhum", "4 de 5", "0,37", "literal"], ("Responde", "Arquivo, linhas e hash")),
             (("Por que a publicação run_demo", "foi bloqueada?"),
-             ["nenhum", "0 de 4", "", ""], ("Abstém-se", "Evidência insuficiente")),
+             ["nenhum", "sem run_demo", "", ""], ("Abstém-se", "Evidência insuficiente")),
             (("O cliente de CPF •••.•••.•••-••", "duplicou pedidos?"),
              ["CPF", "", "", ""], ("Recusa", "Antes da busca")),
-            (("Qual é o prazo de retenção dos", "pedidos do Projeto Farol?"),
-             ["nenhum", "2 de 4", "0,49", "literal"], ("Cita sem responder", "Limite conhecido")),
+            (("Qual é o prazo de entrega dos", "pedidos do Projeto Farol?"),
+             ["nenhum", "3 de 4", "0,54", "literal"], ("Cita sem responder", "Limite conhecido")),
         ],
         "gate": (
             "Decide por regras fixas, sem consultar o assistente. No cenário "
             "fictício: Needs Review."
         ),
-        "legend": "Fonte fictícia. Os valores foram obtidos ao executar o código.",
+        "measure_title": "3  O que aconteceu em 30 perguntas avaliadas",
+        "measures": [
+            ("16 de 20", "documento certo em primeiro"),
+            ("6 de 10", "absteve-se quando devia"),
+        ],
+        "legend": "Documentos fictícios. Os valores foram obtidos ao executar o código.",
         "captions": [
-            "Antes das perguntas: a fonte é conferida e entra na base.",
-            "Pergunta 1: a regra existe na fonte, e a resposta é o texto original.",
-            "Pergunta 2: a fonte não trata disso. O assistente se abstém.",
+            "Antes das perguntas: cada documento é conferido e entra na base.",
+            "Pergunta 1: a regra existe em um documento, e a resposta é o texto original.",
+            "Pergunta 2: nenhum documento menciona run_demo. O assistente se abstém.",
             "Pergunta 3: há um CPF. A pergunta é recusada antes da busca.",
             (
-                "Pergunta 4: os termos coincidem, mas a fonte não fala de prazo. A "
+                "Pergunta 4: o documento fala do prazo de atualização, não de entrega. A "
                 "pessoa precisa conferir."
             ),
+            "Medição: cada quadro é uma pergunta. Os vazados são erros da busca por termos.",
         ],
     },
     "en": {
@@ -101,18 +113,19 @@ TEXTS = {
         "description": (
             "A source enters the corpus only if it is approved, in an allowed folder, unchanged "
             "and free of personal data. Four questions go through the same checks. The first gets "
-            "the citation. The second shares no terms with the source, so the assistant abstains. "
+            "the citation. The second names a run that no document mentions, so the assistant abstains. "
             "The third contains a taxpayer number and is refused before the search. The fourth "
-            "gets a citation that does not answer it, a known limit. The Publication Gate decides "
-            "without consulting the assistant."
+            "gets a citation that does not answer it, a known limit. Across 30 assessed questions, the "
+            "right document came first in 16 of the 20 with an answer, and the assistant abstained "
+            "in 6 of the 10 without one. The Publication Gate decides without the assistant."
         ),
-        "sources_title": "1  Only the approved source enters the corpus",
+        "sources_title": "1  Only approved documents enter the corpus",
         "sources": [
             ("approved", "Approved?", "Marked in the manifest"),
             ("path", "Allowed folder?", "Only contracts/"),
             ("sha256", "Unchanged?", "Hash as approved"),
             ("sensitive", "No personal data?", "No credentials either"),
-            ("base", "1 passage", "Lines 1 to 5"),
+            ("base", "8 passages", "One per document"),
         ],
         "questions_title": "2  Every question goes through the same checks",
         "checks": [
@@ -123,31 +136,37 @@ TEXTS = {
         ],
         "rows": [
             (("How are duplicate fictional orders", "checked in the Farol project?"),
-             ["none", "4 of 5", "0.50", "literal"], ("Answers", "File, lines and hash")),
+             ["none", "4 of 5", "0.37", "literal"], ("Answers", "File, lines and hash")),
             (("Why was the run_demo publication", "blocked?"),
-             ["none", "0 of 4", "", ""], ("Abstains", "Not enough evidence")),
+             ["none", "no run_demo", "", ""], ("Abstains", "Not enough evidence")),
             (("Did the customer with CPF", "•••.•••.•••-•• duplicate orders?"),
              ["CPF", "", "", ""], ("Refuses", "Before the search")),
-            (("How long are orders kept in the", "Farol project?"),
-             ["none", "2 of 4", "0.49", "literal"], ("Cites, no answer", "Known limit")),
+            (("What is the delivery time for", "orders in the Farol project?"),
+             ["none", "3 of 4", "0.54", "literal"], ("Cites, no answer", "Known limit")),
         ],
         "gate": (
             "Decides by fixed rules, without the assistant. In the fictional "
             "scenario: Needs Review."
         ),
+        "measure_title": "3  What happened across 30 assessed questions",
+        "measures": [
+            ("16 of 20", "right document first"),
+            ("6 of 10", "abstained when it should"),
+        ],
         "legend": (
-            "Fictional source. Values come from running the code with the "
+            "Fictional documents. Values come from running the code with the "
             "questions in Portuguese."
         ),
         "captions": [
-            "Before any question: the source is checked and enters the corpus.",
-            "Question 1: the rule is in the source, and the answer is the original text.",
-            "Question 2: the source does not cover it. The assistant abstains.",
+            "Before any question: each document is checked and enters the corpus.",
+            "Question 1: the rule is in a document, and the answer is the original text.",
+            "Question 2: no document mentions run_demo. The assistant abstains.",
             "Question 3: it contains a CPF, a taxpayer number. It is refused before the search.",
             (
-                "Question 4: the terms match, but the source says nothing about time. "
+                "Question 4: the document covers update time, not delivery time. "
                 "A person must check."
             ),
+            "Measurement: each square is a question. Hollow ones are errors of the term search.",
         ],
     },
 }
@@ -218,7 +237,7 @@ def draw_questions(canvas, text):
         for x, value, color in zip(CHECK_X, values, colors, strict=True):
             if color:
                 canvas.box(x, y, CHECK_W, ROW_H, "card", color, 1.6)
-                canvas.text(x + 13, y + 37, value, 15, color, 700)
+                canvas.text(x + 9, y + 37, value, 13 if len(value) > 9 else 15, color, 700)
             else:
                 canvas.box(x, y, CHECK_W, ROW_H, "none", "line", 1, 9, ' stroke-dasharray="4 4"')
         canvas.box(RESULT_X, y, RESULT_W, ROW_H, "card", final, 1.8)
@@ -230,20 +249,31 @@ def draw_questions(canvas, text):
         )
 
 
+def draw_measures(canvas, text):
+    canvas.box(12, MEASURE_Y, 936, 94, "band", radius=14)
+    canvas.text(28, MEASURE_Y + 26, text["measure_title"], 15.5, weight=700)
+    for (x, correct, total, error), (score, label) in zip(MEASURES, text["measures"], strict=True):
+        canvas.text(x, MEASURE_Y + 52, score, 15.5, "ok", 700)
+        canvas.text(x + 76, MEASURE_Y + 52, label, 13.5, "muted")
+        for index in range(total):
+            fill, stroke = ("ok", "ok") if index < correct else ("none", error)
+            canvas.box(x + index * 24, MEASURE_Y + 64, 17, 17, fill, stroke, 2, 4)
+
+
 def draw_gate(canvas, text):
-    canvas.box(12, 612, 936, 62, "band", "line", 1.2, 14, ' stroke-dasharray="6 4"')
-    canvas.text(28, 649, "Publication Gate", 15.5, weight=700)
-    canvas.text(172, 649, text["gate"], 13.5, "muted")
+    canvas.box(12, GATE_Y, 936, 62, "band", "line", 1.2, 14, ' stroke-dasharray="6 4"')
+    canvas.text(28, GATE_Y + 37, "Publication Gate", 15.5, weight=700)
+    canvas.text(172, GATE_Y + 37, text["gate"], 13.5, "muted")
 
 
 def draw_highlights(canvas, text):
     """Camada visível só durante a animação."""
     canvas.add('<g class="legend">')
-    canvas.text(28, 706, text["legend"], 13.5, "muted")
+    canvas.text(28, LEGEND_Y, text["legend"], 13.5, "muted")
     canvas.add("</g>")
     for index, caption in enumerate(text["captions"]):
         canvas.add(f'<g class="hidden" id="caption{index}">')
-        canvas.text(28, 706, caption, 14, weight=600)
+        canvas.text(28, LEGEND_Y, caption, 14, weight=600)
         canvas.add("</g>")
     for index, x in enumerate(SOURCE_X):
         canvas.outline(f"source{index}", x, SOURCE_Y, SOURCE_W, SOURCE_H, "ok")
@@ -258,6 +288,8 @@ def draw_highlights(canvas, text):
             f'<circle class="hidden" id="dot{index}" cx="{QUESTION_X + 13}" cy="{y + 71}" r="6.5" '
             f'fill="{canvas.colors[final]}"/>'
         )
+    for index, (x, _correct, total, _error) in enumerate(MEASURES):
+        canvas.outline(f"measure{index}", x - 8, MEASURE_Y + 34, total * 24 + 9, 54, "flow")
 
 
 def animation_css():
@@ -284,7 +316,9 @@ def animation_css():
         ]
         dots.append((f"dot{index}", stops, end))
         clock = end + 0.7
-    total = clock
+    windows += [("caption5", clock, clock + 5)]
+    windows += [(f"measure{index}", clock + 0.5 + index * 1.2, clock + 5) for index in range(2)]
+    total = clock + 5.7
 
     def at(moment):
         return f"{min(100.0, moment / total * 100):.2f}%"
@@ -327,6 +361,7 @@ def render(text, colors):
     canvas.box(0, 0, WIDTH, HEIGHT, "background", radius=16)
     draw_sources(canvas, text)
     draw_questions(canvas, text)
+    draw_measures(canvas, text)
     draw_gate(canvas, text)
     draw_highlights(canvas, text)
     canvas.add(f"<style>{animation_css()}</style></svg>")
