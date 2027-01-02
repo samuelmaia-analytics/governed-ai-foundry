@@ -13,6 +13,8 @@ Esta edição não usa modelo de linguagem. A busca é por TF-IDF, e a resposta 
 ## O que acontece em cada pergunta
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="docs/answer-flow-pt-light-mobile.svg">
+  <source media="(max-width: 640px)" srcset="docs/answer-flow-pt-dark-mobile.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/answer-flow-pt-light.svg">
   <img src="docs/answer-flow-pt-dark.svg" alt="Quatro perguntas passam pelas mesmas verificações. Uma recebe a citação, outra fica sem resposta por falta de evidência, uma com CPF é recusada antes da busca e a última recebe uma citação que não responde à pergunta. Em 30 perguntas avaliadas, 16 das 20 com resposta acertaram o documento, e 6 das 10 sem resposta ficaram sem citação." width="960">
 </picture>
