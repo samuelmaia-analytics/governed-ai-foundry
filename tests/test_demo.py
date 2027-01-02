@@ -14,13 +14,13 @@ from src.publication_gate import evaluate_operational_publication_gate
 from src.synthetic_catalog import PILOT_QUESTIONS
 
 
-def test_local_demo_indexes_only_the_approved_fixture():
+def test_local_demo_answers_from_the_approved_source():
     corpus = load_corpus()
     assert not corpus.notices
-    assert {chunk.source for chunk in corpus.chunks} == {"contracts/synthetic_orders.md"}
     answer = answer_question(LocalIndex(corpus.chunks), PILOT_QUESTIONS[0])
     assert answer.supported and answer.mode == "local" and not answer.external_called
     assert "[S1]" in answer.text
+    assert answer.hits[0].chunk.source == "contracts/synthetic_orders.md"
 
 
 def test_unrelated_run_has_no_evidence_or_effect_on_gate():

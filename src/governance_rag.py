@@ -302,12 +302,21 @@ def evaluate(index: LocalIndex, cases: list[dict[str, object]], *, top_k: int = 
             recalls.append(recall)
         else:
             abstentions.append(not hits)
+        # A strict check: the expected source must be the first citation, or there must be none.
+        first = hits[0].chunk.source if hits else None
         results.append({
             "question": case["question"], "sources": sorted(retrieved),
+            "answerable": bool(expected), "first_source": first,
+            "correct": first in expected if expected else not hits,
             "recall_at_k": recall,
             "hit_at_k": bool(expected & retrieved) if expected else not hits,
         })
+    def score(answerable: bool) -> dict[str, int]:
+        group = [item for item in results if item["answerable"] is answerable]
+        return {"correct": sum(bool(item["correct"]) for item in group), "total": len(group)}
+
     return {
+        "answerable": score(True), "unanswerable": score(False),
         "status": "ready" if index.chunks else "empty_corpus",
         "corpus_chunks": len(index.chunks), "top_k": top_k,
         "mean_recall_at_k": sum(recalls) / len(recalls) if recalls else 0.0,

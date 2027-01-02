@@ -2,8 +2,8 @@
 
 ## Recuperação e decisão
 
-`config/governance_rag_sources.yml` limita o corpus a um contrato fictício
-versionado. O leitor valida o caminho e o hash e rejeita links simbólicos e
+`config/governance_rag_sources.yml` limita o corpus a oito documentos fictícios
+versionados e guarda as 30 perguntas avaliadas. O leitor valida o caminho e o hash e rejeita links simbólicos e
 fontes fora do escopo. O SHA-256 das citações admite a conversão CRLF para
 LF. O manifesto da distribuição usa os bytes exatos de cada arquivo.
 

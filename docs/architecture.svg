@@ -21,7 +21,7 @@
     <text x="47" y="57" font-weight="700">CLI de governança</text><text x="47" y="78" font-size="13">Pergunta e citação</text>
     <text x="47" y="147" font-weight="700">MCP local</text><text x="47" y="168" font-size="13">Loopback e bearer temporário</text>
     <text x="337" y="102" font-weight="700">Recuperação TF-IDF</text><text x="337" y="123" font-size="13">Citação literal ou abstenção</text>
-    <text x="637" y="102" font-weight="700">Contrato fictício</text><text x="637" y="123" font-size="13">Manifesto e SHA-256</text>
+    <text x="637" y="102" font-weight="700">8 textos fictícios</text><text x="637" y="123" font-size="13">Manifesto e SHA-256</text>
     <text x="337" y="191" font-weight="700">Publication Gate independente</text><text x="337" y="211" font-size="13">Cenário sintético em Needs Review</text>
   </g>
 </svg>

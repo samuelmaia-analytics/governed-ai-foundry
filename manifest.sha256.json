@@ -4,8 +4,8 @@
   "files": [
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 1703,
-      "sha256": "735298b4d68b86d47b8ec5266c470d3089f738766ecd6069a46e2c88b3ede344"
+      "bytes": 1766,
+      "sha256": "c6d781f2dba4efe54444446bd854139f4163dde52242b6ec75fcfab967f6c37f"
     },
     {
       "path": "LICENSE",
@@ -14,23 +14,58 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 5173,
-      "sha256": "0b2377d8ba6c83030565542a74c4451e8e66c551fc2a7e9a640aca29f06c903c"
+      "bytes": 6429,
+      "sha256": "194b309d25e0d3611491ce5fccb0d71c7108deada291c2851130a52c244cb6fa"
     },
     {
       "path": "README.md",
-      "bytes": 5045,
-      "sha256": "f023bb7a9e8b340386b6a2715d7ccdd526bda0aa9f341a68af6a3085361f1efd"
+      "bytes": 6275,
+      "sha256": "23d3d62f8ebabd33424d981d414c624d746fded2849462e117afeb4988991410"
     },
     {
       "path": "allowlist.json",
-      "bytes": 764,
-      "sha256": "61cffa7056ac74a80bfe8e11e3a4442f9c02cb6d74cd6e44f53f915fe084b914"
+      "bytes": 998,
+      "sha256": "520bec11423156f9abaca94b67d677a868a20393b40735403c447145dcc25c40"
     },
     {
       "path": "config/governance_rag_sources.yml",
-      "bytes": 389,
-      "sha256": "d8a8c7b2d1ceb88900bb4d2dee94731e3f9fb277a05f7a14c0f9a1c6d884124c"
+      "bytes": 4106,
+      "sha256": "955971b9154b3e8a7a21a1c3459f230d976b24a6c5fee07871e917f0abca3594"
+    },
+    {
+      "path": "contracts/acesso.md",
+      "bytes": 163,
+      "sha256": "32c7b6859378ddd94f0e3ed672c422bc00e3cfa55855f64e4f2bf9b4511e808d"
+    },
+    {
+      "path": "contracts/dados_pessoais.md",
+      "bytes": 193,
+      "sha256": "0bff0b6a9cf959bbcb6adebb477b64651be21f5ab4c63e9dd54d38d13092aa7f"
+    },
+    {
+      "path": "contracts/incidente.md",
+      "bytes": 188,
+      "sha256": "cb05b424619e3f2be8a461bf5fd53cd9c3c08f0d1c88897ba372cc4becc11746"
+    },
+    {
+      "path": "contracts/prazo_atualizacao.md",
+      "bytes": 187,
+      "sha256": "710890db31b10374b4a42e01476a30330a5dafe888e59890e65e6fea29f8e96c"
+    },
+    {
+      "path": "contracts/publicacao.md",
+      "bytes": 194,
+      "sha256": "ffff59bfea833ad1e51238149b424691c80c6333de95ec47fc820d05e7b011bd"
+    },
+    {
+      "path": "contracts/receita.md",
+      "bytes": 156,
+      "sha256": "7df56f7db4c0b26fc4c4c4e72f29f094e518c3fec6f2dcd2ab67515cc31af6d6"
+    },
+    {
+      "path": "contracts/retencao.md",
+      "bytes": 166,
+      "sha256": "282b5917d1a517ed57d33a57e5b4c509f0f1702e4df3a91661120f3b8b5202ec"
     },
     {
       "path": "contracts/synthetic_orders.md",
@@ -39,43 +74,43 @@
     },
     {
       "path": "demo.py",
-      "bytes": 1393,
-      "sha256": "40f0dab1245a9962f76d0bc4f744749990eee127e4f8bde400100b4e0d4f00b2"
+      "bytes": 2292,
+      "sha256": "cc0764d7dcb827675b9665dfb0d7275fd66dfdd1f7056cadd64b4a9dff7aa7b1"
     },
     {
       "path": "docs/answer-flow-en-dark.svg",
-      "bytes": 24621,
-      "sha256": "f9cd27089dd1aa0423390cfd8e00caea3e7bded87d4ada44b8d8a602aed14121"
+      "bytes": 29691,
+      "sha256": "787b5f622ef7ee99ea243cb4c03906cbc0b440db4fc29a3132ad17ada7c74a71"
     },
     {
       "path": "docs/answer-flow-en-light.svg",
-      "bytes": 24621,
-      "sha256": "52fc67927f32c92b241c1ef4bd034a213500838f9b8f94a21ab04be6b80a6d0f"
+      "bytes": 29691,
+      "sha256": "e586825512127127be9519cccb1f77795b7d45ef22f2f286669d064af8a06663"
     },
     {
       "path": "docs/answer-flow-pt-dark.svg",
-      "bytes": 24599,
-      "sha256": "98b89f9603b02eb1e4706fdb065c6398ccb7f6c4ad9b09b7fd39c76e4b57e5ef"
+      "bytes": 29708,
+      "sha256": "f7195509ea65000a0aae3a85336b0ddb6840ea775b92e6be11a5164a619071ab"
     },
     {
       "path": "docs/answer-flow-pt-light.svg",
-      "bytes": 24599,
-      "sha256": "aec31134abf2b2408d0f24994babff7b6e17dc9aac38f7e7b976dfd033cca542"
+      "bytes": 29708,
+      "sha256": "b4cc24df4d6426b3a64bb3966fd4c1b0a285e07189c13e60eb719fa32f48c265"
     },
     {
       "path": "docs/answer_flow.py",
-      "bytes": 15607,
-      "sha256": "ea13b7d3adf5fa9f7e6e39d21b382da6f2428401fdc700c20299068451baaecb"
+      "bytes": 17847,
+      "sha256": "e907d711d0c81fd5bc6e0132c0c46c75d54643c7c36269ee75458e945c6d0424"
     },
     {
       "path": "docs/architecture.svg",
-      "bytes": 1860,
-      "sha256": "3a823d8ced4e817692fbc50a9ab959d3e2776276d4848beb1f9f15e4345abed7"
+      "bytes": 1861,
+      "sha256": "6b466820bbba2546e93708d3a694791737884023f57f70df38ede87547b69cc1"
     },
     {
       "path": "docs/guia-local.md",
-      "bytes": 1824,
-      "sha256": "33ef38fb3601a94f06bd136e414cc0ae741f435ba716e7a2ab9e03fa15d36739"
+      "bytes": 1865,
+      "sha256": "522a6485fb08267803c3505525cf21e13d9b0c65245af3fb47864fe638455011"
     },
     {
       "path": "pyproject.toml",
@@ -89,8 +124,8 @@
     },
     {
       "path": "src/governance_rag.py",
-      "bytes": 15009,
-      "sha256": "57d69b1802b456193f181f5c0cf76d9a9e8c1281f81a048a5210d616b334c688"
+      "bytes": 15584,
+      "sha256": "2f4b7c44db948f1f566858e23c46eb0b1fea6933052c2e2024636f365a556fad"
     },
     {
       "path": "src/governance_rag_mcp.py",
@@ -109,8 +144,13 @@
     },
     {
       "path": "tests/test_demo.py",
-      "bytes": 2122,
-      "sha256": "a35c40219095012cae33d09f6b27b9383ccf5252cdd58399997c2fd66966ca89"
+      "bytes": 2105,
+      "sha256": "112af3e3628f49228d88fe4b235d6922ae2c9eb16de93f3cb328d9114ef21551"
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "bytes": 2940,
+      "sha256": "33869b5fb5a7d4b98542981188ce07594e2d6e14389c972bc931577f4ff5ddd1"
     },
     {
       "path": "tests/test_governance_mcp_http.py",
